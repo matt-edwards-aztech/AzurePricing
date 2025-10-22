@@ -49,23 +49,48 @@ export async function mcpHandler(request: HttpRequest, context: InvocationContex
     const body = await request.text();
     const jsonRpcRequest = JSON.parse(body);
 
+    // Simple MCP server processing simulation
     const server = mcpServer.getServer();
     
-    const response = await new Promise((resolve, reject) => {
-      server.processRequest(jsonRpcRequest, (result) => {
-        resolve(result);
-      }, (error) => {
-        reject(error);
-      });
-    });
+    // For now, let's handle the requests directly
+    if (jsonRpcRequest.method === 'tools/list') {
+      const tools = [
+        {
+          name: 'get_azure_pricing',
+          description: 'Get Azure service pricing information with optional filters',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              serviceName: { type: 'string', description: 'Filter by specific Azure service name' },
+              currencyCode: { type: 'string', default: 'GBP', description: 'Currency code for pricing' },
+              limit: { type: 'number', minimum: 1, maximum: 1000, default: 100 }
+            }
+          }
+        }
+      ];
+      
+      return {
+        status: 200,
+        headers,
+        body: JSON.stringify({
+          jsonrpc: '2.0',
+          id: jsonRpcRequest.id,
+          result: { tools }
+        }),
+      };
+    }
 
     return {
       status: 200,
       headers,
-      body: JSON.stringify(response),
+      body: JSON.stringify({
+        jsonrpc: '2.0',
+        id: jsonRpcRequest.id,
+        result: { message: 'MCP server is running' }
+      }),
     };
   } catch (error) {
-    context.log.error('Error processing request:', error);
+    context.log('Error processing request:', error);
     
     return {
       status: 500,

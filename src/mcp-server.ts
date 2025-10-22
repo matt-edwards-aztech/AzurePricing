@@ -149,7 +149,7 @@ export class AzurePricingMcpServer {
           }
 
           case 'get_azure_services': {
-            const serviceFamily = args?.serviceFamily;
+            const serviceFamily = args?.serviceFamily as string | undefined;
             const services = await this.pricingClient.getServices(serviceFamily);
             
             return {
@@ -197,9 +197,8 @@ export class AzurePricingMcpServer {
     });
   }
 
-  async run() {
-    const transport = this.server.connect();
-    await this.server.run();
+  async connect(transport: any) {
+    await this.server.connect(transport);
   }
 
   getServer() {

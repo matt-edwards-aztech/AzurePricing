@@ -78,8 +78,8 @@ export class AzurePricingClient {
     });
 
     const uniqueFamilies = [...new Set(
-      response.data.Items.map((item: any) => item.serviceFamily)
-    )].filter(Boolean);
+      response.data.Items.map((item: any) => item.serviceFamily).filter(Boolean)
+    )] as string[];
 
     return uniqueFamilies.sort();
   }
@@ -97,8 +97,8 @@ export class AzurePricingClient {
     const response = await this.client.get(this.baseUrl, { params });
 
     const uniqueServices = [...new Set(
-      response.data.Items.map((item: any) => item.serviceName)
-    )].filter(Boolean);
+      response.data.Items.map((item: any) => item.serviceName).filter(Boolean)
+    )] as string[];
 
     return uniqueServices.sort();
   }
@@ -112,8 +112,8 @@ export class AzurePricingClient {
     });
 
     const uniqueRegions = [...new Set(
-      response.data.Items.map((item: any) => item.armRegionName)
-    )].filter(Boolean);
+      response.data.Items.map((item: any) => item.armRegionName).filter(Boolean)
+    )] as string[];
 
     return uniqueRegions.sort();
   }
