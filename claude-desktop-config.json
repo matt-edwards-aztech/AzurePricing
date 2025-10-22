@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "azure-pricing-calculator": {
+      "command": "node",
+      "args": [
+        "-e",
+        "const { Client } = require('@modelcontextprotocol/sdk/client/index.js'); const { SSETransport } = require('@modelcontextprotocol/sdk/client/sse.js'); async function main() { const transport = new SSETransport(process.env.MCP_SERVER_URL); const client = new Client({ name: 'claude-desktop', version: '1.0.0' }, { capabilities: {} }); await client.connect(transport); process.stdin.on('data', async (data) => { try { const request = JSON.parse(data.toString()); const result = await client.request(request, {}); console.log(JSON.stringify(result)); } catch (error) { console.error(JSON.stringify({ error: error.message })); } }); } main().catch(console.error);"
+      ],
+      "env": {
+        "MCP_SERVER_URL": "https://your-function-app.azurewebsites.net/api/mcp",
+        "API_KEY": "your-api-key-here"
+      }
+    }
+  }
+}
